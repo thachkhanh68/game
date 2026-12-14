@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@custom-variant short (@media (max-height: 560px));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #040d0a;
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+/* ==========================================================================
+   LIQUID GLASS DESIGN SYSTEM (NTK / Emerald Refraction)
+   ========================================================================== */
+
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 48, 36, 0.56) 0%,
+    rgba(6, 22, 16, 0.72) 55%,
+    rgba(4, 15, 11, 0.82) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(110, 231, 183, 0.22);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.75),
+    0 0 28px -8px rgba(16, 185, 129, 0.22),
+    inset 0 1px 0 rgba(167, 243, 208, 0.34),
+    inset 0 -1px 0 rgba(16, 185, 129, 0.12);
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(167, 243, 208, 0.16) 0%,
+    rgba(110, 231, 183, 0.04) 26%,
+    transparent 52%
+  );
+}
+
+.liquid-glass-subtle {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(10, 32, 24, 0.58) 0%,
+    rgba(5, 18, 13, 0.72) 100%
+  );
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(110, 231, 183, 0.2);
+  box-shadow:
+    0 8px 24px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(167, 243, 208, 0.26);
+}
+
+.liquid-glass-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 185, 129, 0.22) 0%,
+    rgba(7, 34, 24, 0.68) 100%
+  );
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  box-shadow:
+    0 10px 26px -10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(209, 250, 229, 0.35),
+    inset 0 -1px 0 rgba(16, 185, 129, 0.14);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(167, 243, 208, 0.24) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 250ms ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.liquid-glass-btn:hover {
+  border-color: rgba(110, 231, 183, 0.56);
+  box-shadow:
+    0 14px 32px -10px rgba(16, 185, 129, 0.38),
+    0 0 18px -4px rgba(52, 211, 153, 0.28),
+    inset 0 1px 0 rgba(236, 253, 245, 0.48);
+  transform: translateY(-1px);
+}
+
+.liquid-glass-btn:hover::after {
+  opacity: 1;
+  transform: translateX(340%) skewX(-18deg);
+}
+
+.liquid-glass-btn:active {
+  transform: scale(0.97);
+}
+
+.liquid-glass-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #34d399 0%,
+    #10b981 48%,
+    #059669 100%
+  );
+  border: 1px solid rgba(209, 250, 229, 0.6);
+  box-shadow:
+    0 14px 34px -8px rgba(16, 185, 129, 0.55),
+    inset 0 1px 0 rgba(236, 253, 245, 0.65),
+    inset 0 -2px 6px rgba(4, 47, 32, 0.35);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.liquid-glass-cta:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 18px 40px -8px rgba(52, 211, 153, 0.65),
+    0 0 24px -4px rgba(110, 231, 183, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transform: translateY(-1px);
+}
+
+.liquid-glass-cta:hover::after {
+  opacity: 1;
+  transform: translateX(350%) skewX(-18deg);
+}
+
+.liquid-glass-cta:active {
+  transform: scale(0.975);
+}
+
+.liquid-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    150deg,
+    rgba(13, 40, 30, 0.54) 0%,
+    rgba(6, 21, 15, 0.72) 100%
+  );
+  border: 1px solid rgba(110, 231, 183, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(167, 243, 208, 0.22),
+    0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-card:hover:not(:disabled) {
+  border-color: rgba(110, 231, 183, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(209, 250, 229, 0.38),
+    0 12px 28px -10px rgba(16, 185, 129, 0.3);
+  transform: translateY(-2px);
+}
+
+.liquid-glass-card:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Custom slim scrollbar for level select on small screens */
+.glass-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.glass-scroll::-webkit-scrollbar-track {
+  background: rgba(4, 13, 10, 0.4);
+  border-radius: 9999px;
+}
+.glass-scroll::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.28);
+  border-radius: 9999px;
+}
+.glass-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-btn::after,
+  .liquid-glass-cta::after {
+    display: none;
+  }
+  .liquid-glass-btn,
+  .liquid-glass-cta,
+  .liquid-glass-card {
+    transition: none;
+  }
+}

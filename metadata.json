@@ -1,0 +1,6 @@
+{
+  "name": "Volt Prism",
+  "description": "Game nhịp điệu vượt chướng ngại vật phong cách Geometry Dash với nhân vật tam giác tia sét xanh ngọc, 10 màn chơi và giao diện Liquid Glass.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
